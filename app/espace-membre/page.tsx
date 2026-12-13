@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react'; // Ajout de useMemo
 import { useRouter } from 'next/navigation';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
@@ -14,8 +14,11 @@ export default function EspaceMembre() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
 
-  const supabase = createClient();
   const router = useRouter();
+
+  // ✅ On crée le client Supabase à l'intérieur du composant, avec useMemo
+  // Il ne sera créé qu'une seule fois, côté navigateur, avec les bonnes variables.
+  const supabase = useMemo(() => createClient(), []);
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,19 +27,17 @@ export default function EspaceMembre() {
 
     try {
       if (isLogin) {
-        // CONNEXION
-        const { data, error } = await supabase.auth.signInWithPassword({
+        const { error } = await supabase.auth.signInWithPassword({
           email,
           password,
         });
         if (error) throw error;
         
         setMessage({ type: 'success', text: 'Connexion réussie ! Redirection...' });
-        router.push('/dashboard');
+        window.location.href = '/dashboard'; // Force le rechargement pour le middleware
         
       } else {
-        // INSCRIPTION
-        const { data, error } = await supabase.auth.signUp({
+        const { error } = await supabase.auth.signUp({
           email,
           password,
           options: {
@@ -46,7 +47,7 @@ export default function EspaceMembre() {
         if (error) throw error;
         
         setMessage({ type: 'success', text: 'Compte créé avec succès ! Redirection...' });
-        router.push('/dashboard');
+        window.location.href = '/dashboard';
       }
     } catch (error: any) {
       console.error("❌ ERREUR :", error);
@@ -59,15 +60,12 @@ export default function EspaceMembre() {
   return (
     <div className="min-h-screen bg-[#05050A] text-white font-sans selection:bg-purple-500 selection:text-white flex flex-col">
       <Navbar />
-
       <main className="flex-grow pt-32 pb-16 relative overflow-hidden flex items-center justify-center">
         <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-blue-600/20 blur-[120px] rounded-full pointer-events-none"></div>
         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-600/20 blur-[120px] rounded-full pointer-events-none"></div>
 
         <div className="relative z-10 w-full max-w-md mx-auto px-4">
-          
           <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl">
-            
             <div className="text-center mb-8">
               <h1 className="text-3xl font-black text-white mb-2">
                 {isLogin ? 'Bon retour !' : 'Créer un compte'}
@@ -84,7 +82,6 @@ export default function EspaceMembre() {
             )}
 
             <form className="space-y-5" onSubmit={handleAuth}>
-              
               {!isLogin && (
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-1">Nom complet</label>
@@ -150,11 +147,9 @@ export default function EspaceMembre() {
                 {isLogin ? "S'inscrire gratuitement" : "Se connecter"}
               </button>
             </div>
-
           </div>
         </div>
       </main>
-
       <Footer />
     </div>
   );
