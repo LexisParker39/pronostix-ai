@@ -6,10 +6,11 @@
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="#05050A"/>
-  <path d="M20 46 V18 L44 46 V18" 
-        stroke="url(#grad)" 
-        stroke-width="6" 
-        stroke-linecap="round" 
-        stroke-linejoin="round" 
-        fill="none"/>
+  <text x="32" y="45"
+        font-family="Arial, Helvetica, sans-serif"
+        font-weight="900"
+        font-size="24"
+        text-anchor="middle"
+        fill="url(#grad)"
+        letter-spacing="-1">PAI</text>
 </svg>
