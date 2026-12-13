@@ -16,55 +16,49 @@ const CartePronostic = ({ item, isBonus }: { item: any, isBonus: boolean }) => {
     return dateStr.split('T')[0].split('-').reverse().slice(0,2).join('/');
   };
 
-  // Design retravaillé pour occuper toute la largeur de manière harmonieuse
   return (
-    <div className={`bg-white/5 border ${isBonus ? 'border-blue-500/30 hover:border-blue-500/60' : 'border-white/10 hover:border-white/30'} rounded-2xl p-6 transition-colors flex flex-col justify-between w-full`}>
+    <div className={`bg-white/5 border ${isBonus ? 'border-blue-500/30 hover:border-blue-500/60' : 'border-white/10 hover:border-white/30'} rounded-2xl p-5 transition-colors flex flex-col justify-between`}>
       <div>
-        <div className="flex justify-between items-center mb-5 border-b border-white/10 pb-4">
-          <span className={`font-semibold ${isBonus ? 'text-blue-400 bg-blue-400/10' : 'text-gray-400 bg-gray-400/10'} px-3 py-1.5 rounded-md text-xs uppercase tracking-wider`}>
+        <div className="flex justify-between items-center mb-4 border-b border-white/10 pb-3">
+          <span className={`font-semibold ${isBonus ? 'text-blue-400 bg-blue-400/10' : 'text-gray-400 bg-gray-400/10'} px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider`}>
             {match.competition || 'Compétition'}
           </span>
-          <span className="text-sm text-gray-400 font-medium">{formatDate(match.date_match)}</span>
+          <span className="text-xs text-gray-500">{formatDate(match.date_match)}</span>
         </div>
 
-        <div className="flex justify-between items-center mb-6 px-4 md:px-10">
-          {/* Équipe Domicile */}
-          <div className="flex flex-col items-center w-1/3 gap-3">
+        <div className="flex justify-between items-center mb-5">
+          <div className="flex flex-col items-center w-2/5 gap-2">
             {match.logo_domicile ? (
-              <img src={match.logo_domicile} alt={match.equipe_domicile} className="w-16 h-16 object-contain drop-shadow-md" />
+              <img src={match.logo_domicile} alt={match.equipe_domicile} className="w-12 h-12 object-contain drop-shadow-md" />
             ) : (
-              <div className="w-16 h-16 rounded-full bg-gray-800 flex items-center justify-center font-bold text-xl border border-white/10">{match.equipe_domicile.charAt(0)}</div>
+              <div className="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center font-bold text-sm border border-white/10">{match.equipe_domicile.charAt(0)}</div>
             )}
-            <div className="text-sm md:text-base font-bold text-center leading-tight">{match.equipe_domicile}</div>
+            <div className="text-xs font-bold text-center leading-tight line-clamp-1">{match.equipe_domicile}</div>
           </div>
           
-          {/* VS */}
-          <div className="flex flex-col items-center justify-center w-1/3">
-            <span className="text-sm text-gray-500 font-bold bg-black/40 px-3 py-1.5 rounded-md mb-2">VS</span>
-            <span className="text-xs text-gray-500">{match.statut}</span>
+          <div className="flex flex-col items-center justify-center w-1/5">
+            <span className="text-[10px] text-gray-500 font-bold bg-black/40 px-2 py-1 rounded-md">VS</span>
           </div>
 
-          {/* Équipe Extérieur */}
-          <div className="flex flex-col items-center w-1/3 gap-3">
+          <div className="flex flex-col items-center w-2/5 gap-2">
             {match.logo_exterieur ? (
-              <img src={match.logo_exterieur} alt={match.equipe_exterieur} className="w-16 h-16 object-contain drop-shadow-md" />
+              <img src={match.logo_exterieur} alt={match.equipe_exterieur} className="w-12 h-12 object-contain drop-shadow-md" />
             ) : (
-              <div className="w-16 h-16 rounded-full bg-gray-800 flex items-center justify-center font-bold text-xl border border-white/10">{match.equipe_exterieur.charAt(0)}</div>
+              <div className="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center font-bold text-sm border border-white/10">{match.equipe_exterieur.charAt(0)}</div>
             )}
-            <div className="text-sm md:text-base font-bold text-center leading-tight">{match.equipe_exterieur}</div>
+            <div className="text-xs font-bold text-center leading-tight line-clamp-1">{match.equipe_exterieur}</div>
           </div>
         </div>
       </div>
 
-      {/* Section Pronostic */}
-      <div className={`rounded-xl p-4 flex justify-between items-center mt-auto ${isBonus ? 'bg-black/40' : 'bg-black/20'}`}>
+      <div className={`rounded-xl p-3 flex justify-between items-center mt-auto ${isBonus ? 'bg-black/40' : 'bg-black/20'}`}>
         <div>
-          <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Pronostic de l'IA</p>
-          <p className={`text-base md:text-lg font-bold ${isBonus ? 'text-blue-300' : 'text-gray-200'}`}>{item.prediction}</p>
+          <p className="text-[9px] text-gray-400 uppercase tracking-wider mb-0.5">Pronostic</p>
+          <p className={`text-sm font-bold ${isBonus ? 'text-blue-300' : 'text-gray-200'}`}>{item.prediction}</p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Confiance</p>
-          <p className="text-lg md:text-xl font-black text-green-400">{item.confiance}%</p>
+          <p className="text-[9px] text-gray-400 uppercase tracking-wider mb-0.5">Confiance</p>
+          <p className="text-sm font-bold text-green-400">{item.confiance}%</p>
         </div>
       </div>
     </div>
@@ -77,9 +71,11 @@ export default function DashboardPage() {
   const [pronosticsPublics, setPronosticsPublics] = useState<any[]>([]); 
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-  const supabase = createClient();
 
   useEffect(() => {
+    // ✅ Le client est créé ICI, uniquement dans le navigateur
+    const supabase = createClient();
+
     const fetchData = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       
@@ -92,11 +88,10 @@ export default function DashboardPage() {
 
       const { data } = await supabase
         .from('predictions')
-        .select(`id, prediction, confiance, visibilite, matches!match_id (equipe_domicile, logo_domicile, equipe_exterieur, logo_exterieur, competition, date_match, statut)`)
+        .select(`id, prediction, confiance, visibilite, matches!match_id (equipe_domicile, logo_domicile, equipe_exterieur, logo_exterieur, competition, date_match)`)
         .in('visibilite', ['tous', 'public', 'membre']);
 
       if (data) {
-        // ON LIMITE À 1 SEUL MATCH PAR SECTION (slice(0, 1))
         const bonus = data.filter(p => p.visibilite === 'membre' || p.visibilite === 'tous').slice(0, 1);
         const publics = data.filter(p => p.visibilite === 'public').slice(0, 1);
         
@@ -108,9 +103,10 @@ export default function DashboardPage() {
     };
 
     fetchData();
-  }, [router, supabase.auth]);
+  }, [router]);
 
   const handleLogout = async () => {
+    const supabase = createClient();
     await supabase.auth.signOut();
     router.push('/');
   };
@@ -132,7 +128,6 @@ export default function DashboardPage() {
       <main className="pt-32 pb-16 min-h-screen relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          {/* En-tête Utilisateur */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 pb-6 border-b border-white/10 gap-4">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-xl font-bold shadow-[0_0_20px_rgba(168,85,247,0.4)]">
@@ -148,10 +143,8 @@ export default function DashboardPage() {
             </button>
           </div>
 
-          {/* GRILLE PRINCIPALE : 2/3 à gauche, 1/3 à droite */}
           <div className="grid lg:grid-cols-3 gap-6">
             
-            {/* COLONNE DE GAUCHE : Les Pronostics */}
             <div className="lg:col-span-2 space-y-6">
               
               {/* SECTION BONUS */}
@@ -165,7 +158,6 @@ export default function DashboardPage() {
                     <p className="text-gray-400 text-sm">Aucun pronostic bonus disponible.</p>
                   </div>
                 ) : (
-                  // La grille est retirée, la carte prend 100% de la largeur
                   <div className="w-full">
                     {pronosticsBonus.map((item) => <CartePronostic key={item.id} item={item} isBonus={true} />)}
                   </div>
@@ -190,10 +182,7 @@ export default function DashboardPage() {
 
             </div>
 
-            {/* COLONNE DE DROITE : Statut & Menus */}
             <div className="space-y-4">
-              
-              {/* Carte de statut */}
               <div className="bg-gradient-to-b from-blue-900/20 to-purple-900/20 border border-white/10 rounded-2xl p-5">
                 <h3 className="text-xs text-gray-400 uppercase tracking-wider font-bold mb-3">Statut du compte</h3>
                 <div className="flex items-center gap-3 mb-3">
@@ -206,7 +195,6 @@ export default function DashboardPage() {
                 </button>
               </div>
 
-              {/* Carte Accès Rapide */}
               <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
                 <h3 className="text-xs text-gray-400 uppercase tracking-wider font-bold mb-4">Accès rapide</h3>
                 <div className="space-y-2">
@@ -235,7 +223,6 @@ export default function DashboardPage() {
                   </button>
                 </div>
               </div>
-
             </div>
           </div>
         </div>
